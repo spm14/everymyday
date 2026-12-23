@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f3eee6;
+  --surface: #fffdf8;
+  --surface-2: #f6f0e6;
+  --ink: #1c1916;
+  --muted: #6f675e;
+  --line: #e4d9cb;
+  --accent: #9d4a2c;
+  --accent-ink: #fff8f4;
+  --accent-soft: #f4e3d8;
+  color-scheme: light;
+}
+
+:root[data-accent="moss"] {
+  --accent: #3e5636;
+  --accent-ink: #f5f8f2;
+  --accent-soft: #e3eadc;
+}
+
+:root[data-accent="sea"] {
+  --accent: #2f5163;
+  --accent-ink: #f4f8fa;
+  --accent-soft: #dce8ee;
+}
+
+.dark {
+  --bg: #12110f;
+  --surface: #1c1a17;
+  --surface-2: #26231f;
+  --ink: #f3ece3;
+  --muted: #b0a69b;
+  --line: #34302b;
+  --accent: #e08a62;
+  --accent-ink: #1c120e;
+  --accent-soft: #3a2a23;
+  color-scheme: dark;
+}
+
+.dark[data-accent="moss"] {
+  --accent: #a3c48f;
+  --accent-ink: #121810;
+  --accent-soft: #243024;
+}
+
+.dark[data-accent="sea"] {
+  --accent: #8eb4c6;
+  --accent-ink: #0e161b;
+  --accent-soft: #1d2c34;
+}
+
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    line-height: 1.15;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+}
+
+.scrim {
+  background: color-mix(in srgb, var(--ink) 42%, transparent);
+}
+
+.modal-panel {
+  max-height: min(42rem, calc(100dvh - 1.5rem));
+}
+
+.swatch-clay {
+  background: #9d4a2c;
+}
+.swatch-moss {
+  background: #3e5636;
+}
+.swatch-sea {
+  background: #2f5163;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 220ms ease;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
