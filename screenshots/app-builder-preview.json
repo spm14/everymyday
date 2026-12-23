@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Сутки",
+      "hasCanvas": false,
+      "bodyTextLen": 164,
+      "bodyTextHash": "2001256df1e3809c0cbfe5a325159441d12b61bde8ca29e3af08b15b9e3250e0",
+      "bodyTextPrefix": "К содержанию Сутки Ежедневник Сегодня Календарь Учёба Отдых Дела",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Сутки",
+      "hasCanvas": false,
+      "bodyTextLen": 52,
+      "bodyTextHash": "12ff0c149b35cb09ceee62ac7df360f3263d1dc45964e9495e7e7f4aae576dcc",
+      "bodyTextPrefix": "К содержанию Сутки Сегодня Календарь Учёба Отдых Ещё",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
